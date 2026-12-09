@@ -1,0 +1,19 @@
+{
+  "name": "Reader-reader",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Local manga and ebook reader. Every piece of data is saved as JSON in /data.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "multer": "^2.0.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

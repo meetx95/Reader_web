@@ -1,0 +1,183 @@
+.reader-page {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.reader-bar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px clamp(12px, 2vw, 24px);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.reader-bar .title {
+  flex: 1;
+  min-width: 120px;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+#view {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: var(--bg);
+}
+
+#bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 0;
+  height: 3px;
+  background: var(--accent);
+  transition: width 0.2s;
+}
+
+#text {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 32px 120px;
+  font-family: var(--read-font);
+  font-size: var(--read-size);
+  line-height: var(--read-lh);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#text.html {
+  white-space: normal;
+}
+
+#text p {
+  margin: 0 0 1em;
+}
+
+#text img {
+  max-width: 100%;
+  height: auto;
+}
+
+#text a {
+  color: var(--accent);
+}
+
+#pdf {
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+}
+
+#pdf canvas {
+  max-width: 100%;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+[data-theme="night"] #pdf canvas {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+#epubWrap {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+#epub {
+  max-width: 900px;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.image-reader {
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100%;
+  padding: 24px 64px 90px;
+}
+
+.image-reader img {
+  display: block;
+  max-width: min(100%, 1000px);
+  height: auto;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 64px;
+  padding: 0;
+  border-radius: 13px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  transform: translateY(-50%);
+}
+
+.nav:hover {
+  color: var(--accent);
+}
+
+.nav:active {
+  transform: translateY(-50%) scale(0.97);
+}
+
+#prev {
+  left: 12px;
+}
+
+#next {
+  right: 12px;
+}
+
+.page-status {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  z-index: 4;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  #text {
+    padding: 32px 20px 90px;
+  }
+
+  .image-reader {
+    padding: 14px 12px 80px;
+  }
+
+  .image-reader img {
+    width: 100%;
+  }
+}

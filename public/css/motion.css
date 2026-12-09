@@ -1,0 +1,100 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: var(--bg);
+}
+
+.splash svg {
+  width: 88px;
+  height: 88px;
+  color: var(--accent);
+}
+
+.splash path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw 0.9s ease-out 0.1s forwards;
+}
+
+.splash p {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  opacity: 0;
+  animation: fade 0.5s ease-out 0.6s forwards;
+}
+
+body:not(.ready) .navbar,
+body:not(.ready) main {
+  visibility: hidden;
+}
+
+body.ready .splash {
+  animation: lift 0.6s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+body.ready .navbar {
+  animation: drop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s backwards;
+}
+
+body.ready .page-head,
+body.ready .resume {
+  animation: fade 0.5s ease-out 0.5s backwards;
+}
+
+body.ready .card.enter {
+  animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(0.55s + var(--i) * 55ms);
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .splash {
+    display: none;
+  }
+}
